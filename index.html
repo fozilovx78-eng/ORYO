@@ -2189,10 +2189,58 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(THM==='auto')applyTheme()})}catch(_){}
 applyTheme();
 
+/* ===== буридани расм ҳангоми илова кардан ===== */
+function cropAuto(d,w,h){
+ const px=(x,y)=>{const i=(y*w+x)*4;return[d[i],d[i+1],d[i+2]]},cs=[px(1,1),px(w-2,1),px(1,h-2),px(w-2,h-2)],
+  med=c=>{const v=cs.map(q=>q[c]).sort((a,b)=>a-b);return(v[1]+v[2])/2},bg=[med(0),med(1),med(2)];
+ let x0=w,y0=h,x1=-1,y1=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2])>60){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+ return x1<0?null:[x0,y0,x1+1,y1+1]}
+function cropDrag(r0,m,dx,dy,PW,PH,MIN){
+ const cl=(v,a,b)=>Math.max(a,Math.min(b,v));let x=r0.x,y=r0.y,w=r0.w,h=r0.h;
+ if(m==='move'){x=cl(x+dx,0,PW-w);y=cl(y+dy,0,PH-h);return{x,y,w,h}}
+ let L=r0.x,T=r0.y,R=r0.x+r0.w,B=r0.y+r0.h;
+ if(m.indexOf('l')>=0)L=cl(L+dx,0,R-MIN);if(m.indexOf('r')>=0)R=cl(R+dx,L+MIN,PW);
+ if(m.indexOf('t')>=0)T=cl(T+dy,0,B-MIN);if(m.indexOf('b')>=0)B=cl(B+dy,T+MIN,PH);
+ return{x:L,y:T,w:R-L,h:B-T}}
+function cropHit(r,p,H){
+ const nx=Math.abs(p.x-r.x),fx=Math.abs(p.x-(r.x+r.w)),ny=Math.abs(p.y-r.y),fy=Math.abs(p.y-(r.y+r.h)),mx=Math.abs(p.x-(r.x+r.w/2)),my=Math.abs(p.y-(r.y+r.h/2));
+ if(nx<H&&ny<H)return'lt';if(fx<H&&ny<H)return'rt';if(nx<H&&fy<H)return'lb';if(fx<H&&fy<H)return'rb';
+ if(my<H&&nx<H)return'l';if(my<H&&fx<H)return'r';if(mx<H&&ny<H)return't';if(mx<H&&fy<H)return'b';
+ const inX=p.x>r.x-H*.5&&p.x<r.x+r.w+H*.5,inY=p.y>r.y-H*.5&&p.y<r.y+r.h+H*.5;
+ if(inY&&nx<H*.6)return'l';if(inY&&fx<H*.6)return'r';if(inX&&ny<H*.6)return't';if(inX&&fy<H*.6)return'b';
+ if(p.x>r.x&&p.x<r.x+r.w&&p.y>r.y&&p.y<r.y+r.h)return'move';return null}
+function askCrop(im){return new Promise(res=>{
+ const IW=im.naturalWidth||im.width,IH=im.naturalHeight||im.height;
+ openModal('<h2>Буридани расм</h2><p style="margin:0;font-size:13px;color:var(--muted)">Канорҳои нолозимро бурида партоед: кунҷҳо ва қиёрҳои чорчӯбаро кашед.</p><div style="display:flex;justify-content:center"><canvas id="cr-cv" style="max-width:100%;touch-action:none;border-radius:8px;background:#888"></canvas></div><div class="btns"><button class="btn" type="button" id="cr-auto">Автоматӣ</button><button class="btn" type="button" id="cr-all">Тамоми расм</button></div><div class="btns"><button class="btn primary" type="button" id="cr-ok">Бурида гирифтан</button><button class="btn" type="button" id="cr-no">Бекор</button></div>');
+ const box=document.querySelector('#modal .box');box.classList.add('wide');box.setAttribute('data-lock','1');
+ const cv=$('#cr-cv'),ctx=cv.getContext('2d'),maxW=Math.min(520,window.innerWidth-56),maxH=Math.max(220,window.innerHeight-340),sc=Math.min(maxW/IW,maxH/IH,1),PW=Math.max(60,Math.round(IW*sc)),PH=Math.max(60,Math.round(IH*sc));
+ cv.width=PW;cv.height=PH;cv.style.width=PW+'px';cv.style.height=PH+'px';
+ const base=document.createElement('canvas');base.width=PW;base.height=PH;base.getContext('2d').drawImage(im,0,0,PW,PH);
+ let r={x:0,y:0,w:PW,h:PH},drag=null;const HIT=24,MIN=24;
+ const draw=()=>{ctx.clearRect(0,0,PW,PH);ctx.drawImage(base,0,0);ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.rect(0,0,PW,PH);ctx.rect(r.x,r.y,r.w,r.h);ctx.fill('evenodd');
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(r.x+1,r.y+1,r.w-2,r.h-2);ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1;ctx.beginPath();
+  for(let i=1;i<3;i++){ctx.moveTo(r.x+r.w*i/3,r.y);ctx.lineTo(r.x+r.w*i/3,r.y+r.h);ctx.moveTo(r.x,r.y+r.h*i/3);ctx.lineTo(r.x+r.w,r.y+r.h*i/3)}ctx.stroke();
+  const hs=[[r.x,r.y,8],[r.x+r.w,r.y,8],[r.x,r.y+r.h,8],[r.x+r.w,r.y+r.h,8],[r.x+r.w/2,r.y,6],[r.x+r.w/2,r.y+r.h,6],[r.x,r.y+r.h/2,6],[r.x+r.w,r.y+r.h/2,6]];
+  hs.forEach(q=>{ctx.beginPath();ctx.arc(q[0],q[1],q[2],0,7);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#222';ctx.lineWidth=1.5;ctx.stroke()})};
+ const pt=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*PW/b.width,y:(e.clientY-b.top)*PH/b.height}};
+ cv.addEventListener('pointerdown',e=>{const p=pt(e),m=cropHit(r,p,HIT);if(!m)return;drag={m,sx:p.x,sy:p.y,r:Object.assign({},r)};try{cv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);r=cropDrag(drag.r,drag.m,p.x-drag.sx,p.y-drag.sy,PW,PH,MIN);draw();e.preventDefault()});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>cv.addEventListener(ev,()=>{drag=null}));
+ const done=v=>{box.removeAttribute('data-lock');closeModal();res(v)};
+ $('#cr-all').onclick=()=>{r={x:0,y:0,w:PW,h:PH};draw()};
+ $('#cr-auto').onclick=()=>{try{const s=Math.min(1,300/Math.max(PW,PH)),w=Math.max(8,Math.round(PW*s)),h=Math.max(8,Math.round(PH*s)),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(base,0,0,w,h);
+   const b=cropAuto(g.getImageData(0,0,w,h).data,w,h);if(!b||(b[2]-b[0]>=w*.98&&b[3]-b[1]>=h*.98)){toast('Канори якранг ёфт нашуд');return}
+   const px=Math.max(2,PW*.02),py=Math.max(2,PH*.02),x0=Math.max(0,b[0]/w*PW-px),y0=Math.max(0,b[1]/h*PH-py),x1=Math.min(PW,b[2]/w*PW+px),y1=Math.min(PH,b[3]/h*PH+py);
+   r={x:x0,y:y0,w:Math.max(MIN,x1-x0),h:Math.max(MIN,y1-y0)};draw()}catch(x){toast('Автоматӣ кор накард')}};
+ $('#cr-ok').onclick=()=>{const k=IW/PW,x=Math.round(r.x*k),y=Math.round(r.y*k),w=Math.max(1,Math.min(IW-x,Math.round(r.w*k))),h=Math.max(1,Math.min(IH-y,Math.round(r.h*k)));done({x,y,w,h})};
+ $('#cr-no').onclick=()=>done(null);
+ draw()})}
 $('#b-gal').addEventListener('click',()=>$('#gal-file').click());
 $('#gal-file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
- const fr=new FileReader();fr.onerror=()=>toast('Расм кушода нашуд');fr.onload=()=>{const im=new Image();im.onerror=()=>toast('Расм кушода нашуд');im.onload=()=>{
-  const M=1400,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+ const fr=new FileReader();fr.onerror=()=>toast('Расм кушода нашуд');fr.onload=()=>{const im=new Image();im.onerror=()=>toast('Расм кушода нашуд');im.onload=async()=>{
+  const cr=await askCrop(im);if(!cr)return;
+  const M=1400,k=Math.min(1,M/Math.max(cr.w,cr.h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(cr.w*k));c.height=Math.max(1,Math.round(cr.h*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,cr.x,cr.y,cr.w,cr.h,0,0,c.width,c.height);
   let url;try{url=c.toDataURL('image/jpeg',.78)}catch(x){toast('Расм коркард нашуд');return}
   const r=svg.getBoundingClientRect(),cx0=(r.width/2-view.x)/view.z,cy0=(r.height/2-view.y)/view.z,vw=r.width/view.z*.6,vh=r.height/view.z*.6,sc=Math.min(vw/c.width,vh/c.height),W=c.width*sc,H=c.height*sc,rr=v=>Math.round(v*10)/10;
   const o={id:uid(),fl:curFloor,type:'rect',layer:'img',color:'gray',sw:1,closed:true,img:url,op:1,pts:[[rr(cx0-W/2),rr(cy0-H/2)],[rr(cx0+W/2),rr(cy0+H/2)]]};
@@ -4981,7 +5029,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('#b-menu');if(m){
  if(document.body.classList.contains('hm-open')){const inP=e.target.closest('.acts-top');if(inP&&e.target.closest('button')||!inP){document.body.classList.remove('hm-open');const mb=document.querySelector('#b-menu');if(mb){mb.classList.remove('on');mb.setAttribute('aria-expanded','false')}}}});
 
 (function(){try{if(!window.IntersectionObserver)return;const d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden;z-index:-1';document.body.appendChild(d);const t=[];for(let i=0;i<=100;i++)t.push(i/100);try{if(window.top!==window)document.documentElement.style.setProperty('--clipb','6px')}catch(x){document.documentElement.style.setProperty('--clipb','6px')}new IntersectionObserver(es=>{const e=es[es.length-1],r=e.boundingClientRect,i=e.intersectionRect;let c=0;if(i.height>0)c=Math.max(0,Math.round(r.bottom-i.bottom));if(c>400)c=0;let emb=false;try{emb=window.top!==window}catch(x){emb=true}if(emb&&c<6)c=6;document.documentElement.style.setProperty('--clipb',c+'px')},{threshold:t}).observe(d)}catch(e){}})();
-const APP_V=1161;
+const APP_V=1162;
 (function(){const V=APP_V;const st=document.createElement('style');st.textContent='#upd{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(10,12,16,.94);color:#fff;font:600 18px system-ui,sans-serif;text-align:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#upd[hidden]{display:none}#upd small{display:block;font:400 14px system-ui,sans-serif;opacity:.75;max-width:320px}#upd button{border:0;border-radius:12px;background:#EF7530;color:#fff;font:700 17px system-ui,sans-serif;padding:14px 28px;min-height:48px;cursor:pointer}';document.head.appendChild(st);
 const bar=document.createElement('div');bar.id='upd';bar.hidden=true;bar.setAttribute('role','alert');bar.innerHTML='<div>Версияи нав омад<small>Барои ворид шудан аввал барномаро нав кунед.</small></div><button type="button" id="upd-go">Нав кардан</button>';document.body.appendChild(bar);
 const nb=document.createElement('div');nb.id='upd-bar';nb.hidden=true;nb.setAttribute('role','status');nb.innerHTML='<span class="ub-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></span><span class="ub-t"><b>Версияи нав омад</b><small>Барои истифода барномаро нав кунед</small></span><button type="button" id="upd-bar-go">Нав кардан</button><button type="button" id="upd-bar-x" aria-label="Пӯшидан">×</button>';document.body.appendChild(nb);
