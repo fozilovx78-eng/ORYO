@@ -1,6 +1,6 @@
 /* Service worker: барномаро баъд аз боргирии аввал бе интернет ҳам мекушояд.
    Version-ро ҳангоми нав кардани файлҳо тағйир диҳед, то кэши кӯҳна тоза шавад. */
-const VERSION = 'studio-rasm-v1187';
+const VERSION = 'studio-rasm-v1196';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 /* Safari ҷавоби «redirected»-ро аз service worker рад мекунад (Response served by service worker has redirections).
@@ -67,4 +67,30 @@ self.addEventListener('fetch', (e) => {
       return res.redirected ? clean(res) : res;
     } catch (x) { return Response.error(); }
   })());
+});
+
+/* Push-огоҳиномаҳо: сервер push-и холӣ мефиристад, матнро аз /api/push мегирем */
+self.addEventListener('push', (e) => {
+  e.waitUntil((async () => {
+    let d = null;
+    try { d = e.data ? e.data.json() : null; } catch (x) { try { d = { body: e.data.text() }; } catch (y) {} }
+    if (!d) { try { const r = await fetch('/api/push', { cache: 'no-store' }); if (r.ok) d = await r.json(); } catch (x) {} }
+    d = d || {};
+    await self.registration.showNotification(d.title || 'ORYO', {
+      body: d.body || 'Паёми нав',
+      icon: 'icon-192.png',
+      badge: 'icon-192.png',
+      tag: d.tag || 'oryo-push',
+      data: { url: d.url || './' }
+    });
+  })());
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || './';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((cs) => {
+    for (const c of cs) { if ('focus' in c) { return c.focus(); } }
+    return self.clients.openWindow(url);
+  }));
 });
