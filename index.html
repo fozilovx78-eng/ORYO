@@ -1202,6 +1202,37 @@ html body #pl-nav .pln.act:not(#np-open){flex-grow:2.3!important;background:#EDE
 html body #pl-nav .pln.act:not(#np-open) svg{color:#121A22!important;stroke-width:2.1!important}
 html body #pl-nav .pln.act:not(#np-open) span{display:block!important;max-width:none!important;opacity:1!important;margin:0 0 0 8px!important;color:#121A22!important;font:800 13px/1 var(--font)!important;white-space:nowrap!important}
 html body #pl-nav #np-open{flex:0 0 60px!important;width:60px!important;height:60px!important;border-radius:50%!important;margin:0 6px!important;background:var(--accent)!important;color:var(--on-accent,#14110D)!important;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 45%,transparent)!important}
+:root body #modal .box.setfull .abc{border-radius:22px;overflow:hidden;background:var(--raised);border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 8px 22px rgba(0,0,0,.16)}
+:root body #modal .box.setfull .abc>.abr{width:auto;min-height:64px;margin:0;padding:14px 18px;border-radius:0;border-top:1px solid var(--line);font-size:16px;gap:14px}
+:root body #modal .box.setfull .abc>.abr:first-child{border-top:0}
+:root body #modal .box.setfull .abc>.abr .abl{flex:1 1 auto;line-height:1.25}
+:root body #modal .box.setfull .abc>.abr .abl small{margin-top:4px;line-height:1.3}
+:root body #modal .box.setfull .abc>.abr .abv{max-width:none;flex:0 0 auto;white-space:nowrap}
+:root body #modal .box.setfull .abc>.abr select{max-width:210px;min-width:140px;min-height:44px;padding:0 34px 0 14px;border-radius:14px;border:1.5px solid var(--line);background-color:color-mix(in srgb,var(--ink) 6%,var(--raised));color:var(--ink);font:600 15px inherit;font-family:inherit;text-overflow:ellipsis}
+:root body #modal .box.setfull .dcs .dcl{padding:18px 18px 10px;margin-top:0;border-top:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+:root body #modal .box.setfull .dcs .dco{padding:14px 18px;min-height:68px;border-radius:0;transition:background .15s}
+:root body #modal .box.setfull .dcs .dco:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+:root body #modal .box.setfull .dcs .dco.on{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+:root body #modal .box.setfull .dcs .dcq{padding:16px 18px 18px;border-top:1px solid var(--line)}
+:root body #modal .box.setfull .dcs h3{margin:6px 4px 12px}
+@media (min-width:900px){
+html:root body #pl-nav#pl-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(540px,calc(100vw - 32px))!important;bottom:18px!important;border-radius:30px!important;border:1px solid var(--line)!important;box-shadow:0 18px 50px rgba(0,0,0,.42)!important}
+html:root body #modal.fullm{background:rgba(5,9,13,.72)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:24px 16px 112px!important}
+html:root body #modal.fullm>.box.setfull.setfull{width:min(660px,100%)!important;max-width:660px!important;height:min(900px,calc(100vh - 136px))!important;max-height:calc(100vh - 136px)!important;flex:0 0 auto!important;margin:auto!important;align-self:center!important;box-sizing:border-box!important;padding-left:16px!important;padding-right:16px!important;border-radius:26px!important;overflow-y:auto!important;background:var(--bg)!important;border:1px solid var(--line)!important;box-shadow:0 34px 90px rgba(0,0,0,.55)!important}
+html:root body #modal.fullm>.box:not(.setfull){margin:auto!important;align-self:center!important;height:auto!important;max-height:calc(100vh - 136px)!important;border-radius:24px!important;border:1px solid var(--line)!important;box-shadow:0 34px 90px rgba(0,0,0,.5)!important}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent}
+}
+@media (min-width:900px) and (hover:hover){
+html body #v-projects .card.pc{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+html body #v-projects .card.pc:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.34);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+html:root body #v-projects #plist{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))!important;gap:20px!important}
+html:root body #v-projects #plist .card.pc .pslide{height:190px!important}
+html body #pl-nav .pln{transition:background .15s ease}
+html body #pl-nav .pln:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+html body .dcs .dco:hover,html body .abc>.abr:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+html body button:focus-visible,html body [role=button]:focus-visible,html body select:focus-visible,html body input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+}
+html body .ntf.ins .ntt{flex:1 1 0;min-width:0}html body .ntf.ins .insb{flex:0 0 auto;padding:9px 14px;font-size:13px;font-weight:700;border-radius:12px;white-space:nowrap;background:var(--accent);color:#fff;border:0}
 html body #pl-nav #np-open{background:transparent!important;box-shadow:none!important;flex:0 0 72px!important;width:72px!important;height:72px!important;margin:-6px 2px 0!important;border-radius:0!important;overflow:visible!important;align-self:center!important}
 html body #pl-nav #np-open .olf{width:58px;height:auto;pointer-events:none;filter:drop-shadow(0 5px 8px rgba(235,80,40,.45));transition:transform .25s}
 html body #pl-nav #np-open.open .olf{transform:rotate(-20deg) scale(1.08)}
@@ -4359,7 +4390,7 @@ function oryoQR(text){
  const sv=M;for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!F[r][c])M[r][c]=bR[r][c];frm(best);
  return M}
 
-try{Object.assign(I18N.ru,{"фиристодан":"Отправить","рӯйхати харид":"Список покупок","нусха шуд ✓":"Скопировано ✓","нусха нашуд":"Не удалось скопировать"});Object.assign(I18N.en,{"фиристодан":"Send","рӯйхати харид":"Shopping list","нусха шуд ✓":"Copied ✓","нусха нашуд":"Copy failed","план":"Plan","электрика":"Electrics","эскиз":"Sketch"});Object.assign(I18N.ru,{"клеммаҳо":"Клеммы","рӯйхати симҳо":"Список проводов","сими":"Провод"});Object.assign(I18N.en,{"клеммаҳо":"Terminals","рӯйхати симҳо":"Wire list","сими":"Wire","автомат":"breaker","схема щитка":"Panel diagram","реле":"Relay"});Object.assign(I18N.ru,{"пеш аз тахфиф":"До скидки","андоза (ндс)":"Налог (НДС)"});Object.assign(I18N.en,{"пеш аз тахфиф":"Before discount","андоза (ндс)":"Tax (VAT)","сом.":"SM","светильник":"Light","выключатель":"Switch","распред. коробка":"Junction box"});delete I18C.ru;delete I18C.en}catch(e){}
+try{Object.assign(I18N.ru,{"фиристодан":"Отправить","рӯйхати харид":"Список покупок","нусха шуд ✓":"Скопировано ✓","нусха нашуд":"Не удалось скопировать"});Object.assign(I18N.en,{"фиристодан":"Send","рӯйхати харид":"Shopping list","нусха шуд ✓":"Copied ✓","нусха нашуд":"Copy failed","план":"Plan","электрика":"Electrics","эскиз":"Sketch"});Object.assign(I18N.ru,{"насб кардани барнома":"Установить приложение","бе сатри браузер, аз экрани асосӣ":"Без адресной строки, с главного экрана","насб кардан":"Установить","менюи браузерро кушоед → «насб кардани барнома» ё «ба экрани асосӣ илова кардан». дар iphone: safari → «мубодила» (⬆︎) → «ба экрани асосӣ».":"Откройте меню браузера → «Установить приложение» или «Добавить на главный экран». На iPhone: Safari → «Поделиться» (⬆︎) → «На экран Домой»."});Object.assign(I18N.en,{"насб кардани барнома":"Install the app","бе сатри браузер, аз экрани асосӣ":"No browser bar, opens from the Home Screen","насб кардан":"Install","менюи браузерро кушоед → «насб кардани барнома» ё «ба экрани асосӣ илова кардан». дар iphone: safari → «мубодила» (⬆︎) → «ба экрани асосӣ».":"Open the browser menu → “Install app” or “Add to Home screen”. On iPhone: Safari → Share (⬆︎) → Add to Home Screen."});Object.assign(I18N.ru,{"клеммаҳо":"Клеммы","рӯйхати симҳо":"Список проводов","сими":"Провод"});Object.assign(I18N.en,{"клеммаҳо":"Terminals","рӯйхати симҳо":"Wire list","сими":"Wire","автомат":"breaker","схема щитка":"Panel diagram","реле":"Relay"});Object.assign(I18N.ru,{"пеш аз тахфиф":"До скидки","андоза (ндс)":"Налог (НДС)"});Object.assign(I18N.en,{"пеш аз тахфиф":"Before discount","андоза (ндс)":"Tax (VAT)","сом.":"SM","светильник":"Light","выключатель":"Switch","распред. коробка":"Junction box"});delete I18C.ru;delete I18C.en}catch(e){}
 (function(){const APPDEV='ORYO',T=x=>{try{return trs(x)}catch(e){return x}};
  const shareUrl=()=>{try{if(/^https?:$/.test(location.protocol))return location.origin+location.pathname.replace(/index\.html$/,'')}catch(e){}return ''};
  const CHG=["PDF: саҳифаи «План» ва «Спецификатсия» бо рақамҳои Р1, Л1, В1", "Смета: таҷҳизот ва симҳои план ҳисоб мешаванд", "PDF дар iPhone бе интернет сохта мешавад", "Электрика: розетка, светильник, выключатель, коробка ва сим", "Экрани воридшавӣ бо барги шамолдор"];
@@ -4417,6 +4448,16 @@ $('#pv-set').addEventListener('click',()=>setTimeout(()=>{try{const bx=document.
  let em=pv.querySelector('.pfq-em');if(!em){em=document.createElement('p');em.className='pfq-em';em.hidden=true;em.textContent=TT('Чизе ёфт нашуд');pv.appendChild(em)}
  const any=[...pv.children].some(c=>c!==em&&!c.hidden&&!c.classList.contains('pfq')&&!c.classList.contains('acd')&&!c.classList.contains('acx'));em.hidden=!t||any};
  sr.querySelector('input').addEventListener('input',e=>ap(e.target.value.trim().toLowerCase()))}catch(e){}},40));
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e});
+window.addEventListener('appinstalled',()=>{window.__bip=null;document.querySelectorAll('.ntf.ins').forEach(c=>c.remove())});
+$('#pv-set').addEventListener('click',()=>setTimeout(()=>{try{const bx=document.querySelector('#modal .box.setfull');if(!bx||bx.querySelector('.ntf.ins'))return;const pv=bx.querySelector('.pvs');if(!pv)return;
+ if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)return;
+ const TT=x=>{try{return trs(x)}catch(e){return x}};
+ const card=document.createElement('div');card.className='ntf ins';
+ card.innerHTML='<div class="ntr"><span class="nti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg></span><span class="ntt"><b>'+esc(TT('Насб кардани барнома'))+'</b><small class="nts">'+esc(TT('Бе сатри браузер, аз экрани асосӣ'))+'</small></span><button type="button" class="ntb insb">'+esc(TT('Насб кардан'))+'</button></div><p class="ntn" hidden>'+esc(TT('Менюи браузерро кушоед → «Насб кардани барнома» ё «Ба экрани асосӣ илова кардан». Дар iPhone: Safari → «Мубодила» (⬆︎) → «Ба экрани асосӣ».'))+'</p>';
+ const pc=pv.querySelector('.ntf:not(.ins)')||pv.querySelector('.pfq');if(pc&&pc.nextSibling)pv.insertBefore(card,pc.nextSibling);else pv.appendChild(card);
+ const nn=card.querySelector('.ntn');
+ card.querySelector('.insb').onclick=async()=>{const e=window.__bip;if(e){try{e.prompt();const r=await e.userChoice;window.__bip=null;if(r&&r.outcome==='accepted')card.remove()}catch(x){nn.hidden=false}}else nn.hidden=!nn.hidden}}catch(e){}},70));
 $('#pv-set').addEventListener('click',()=>setTimeout(()=>{try{const bx=document.querySelector('#modal .box.setfull');if(!bx||bx.querySelector('.ntf'))return;const pv=bx.querySelector('.pvs');if(!pv)return;
  const TT=x=>{try{return trs(x)}catch(e){return x}},KEY='BACBxY4liUU1Gb8XK-sm9J0UF-YmHV_-3A_CvGrfwIsyXcmMjrg1H-4COfd5RO-6EeDOyjxEmT96pY1w9RWAvmg';
  const sup=()=>'Notification' in window&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol);
@@ -5082,7 +5123,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('#b-menu');if(m){
  if(document.body.classList.contains('hm-open')){const inP=e.target.closest('.acts-top');if(inP&&e.target.closest('button')||!inP){document.body.classList.remove('hm-open');const mb=document.querySelector('#b-menu');if(mb){mb.classList.remove('on');mb.setAttribute('aria-expanded','false')}}}});
 
 (function(){try{if(!window.IntersectionObserver)return;const d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden;z-index:-1';document.body.appendChild(d);const t=[];for(let i=0;i<=100;i++)t.push(i/100);try{if(window.top!==window)document.documentElement.style.setProperty('--clipb','6px')}catch(x){document.documentElement.style.setProperty('--clipb','6px')}new IntersectionObserver(es=>{const e=es[es.length-1],r=e.boundingClientRect,i=e.intersectionRect;let c=0;if(i.height>0)c=Math.max(0,Math.round(r.bottom-i.bottom));if(c>400)c=0;let emb=false;try{emb=window.top!==window}catch(x){emb=true}if(emb&&c<6)c=6;document.documentElement.style.setProperty('--clipb',c+'px')},{threshold:t}).observe(d)}catch(e){}})();
-const APP_V=1224;
+const APP_V=1228;
 (function(){const V=APP_V;const st=document.createElement('style');st.textContent='#upd{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(10,12,16,.94);color:#fff;font:600 18px system-ui,sans-serif;text-align:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#upd[hidden]{display:none}#upd small{display:block;font:400 14px system-ui,sans-serif;opacity:.75;max-width:320px}#upd button{border:0;border-radius:12px;background:#EF7530;color:#fff;font:700 17px system-ui,sans-serif;padding:14px 28px;min-height:48px;cursor:pointer}';document.head.appendChild(st);
 const bar=document.createElement('div');bar.id='upd';bar.hidden=true;bar.setAttribute('role','alert');bar.innerHTML='<div>Версияи нав омад<small>Барои ворид шудан аввал барномаро нав кунед.</small></div><button type="button" id="upd-go">Нав кардан</button>';document.body.appendChild(bar);
 const nb=document.createElement('div');nb.id='upd-bar';nb.hidden=true;nb.setAttribute('role','status');nb.innerHTML='<span class="ub-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg></span><span class="ub-t"><b>Версияи нав омад</b><small>Барои истифода барномаро нав кунед</small></span><button type="button" id="upd-bar-go">Нав кардан</button><button type="button" id="upd-bar-x" aria-label="Пӯшидан">×</button>';document.body.appendChild(nb);
