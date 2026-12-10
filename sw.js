@@ -1,6 +1,6 @@
 /* Service worker: барномаро баъд аз боргирии аввал бе интернет ҳам мекушояд.
    Version-ро ҳангоми нав кардани файлҳо тағйир диҳед, то кэши кӯҳна тоза шавад. */
-const VERSION = 'studio-rasm-v1309';
+const VERSION = 'studio-rasm-v1310';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 /* Safari ҷавоби «redirected»-ро аз service worker рад мекунад (Response served by service worker has redirections).
@@ -12,23 +12,21 @@ const clean = async (r) => {
 };
 
 self.addEventListener('install', (e) => {
+  /* Навсозӣ танҳо бо тугмаи «Нав кардан»: агар кэш аллакай ҳаст, файлҳои кӯҳна тағйир намеёбанд. */
   e.waitUntil(
-    caches.open(VERSION)
+    caches.keys().then((ks) => (ks.length ? null : caches.open(VERSION)
       .then((c) => Promise.all(ASSETS.map((a) =>
         fetch(a, { cache: 'reload' }).then(clean).then((r) => (r && r.ok ? c.put(a, r) : null)).catch(() => {})
       ).concat([
         /* PDF китобхона: пешакӣ нигоҳ медорем, то содироти PDF бе интернет ҳам кор кунад */
         fetch('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', { mode: 'no-cors' }).then((r) => (r ? c.put('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', r) : null)).catch(() => {})
-      ])))
-      .then(() => self.skipWaiting())
+      ]))))).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    self.clients.claim()
       .then(() => self.clients.matchAll({ type: 'window' }))
       .then((cs) => cs.forEach((c) => c.postMessage({ v: VERSION })))
   );
@@ -58,7 +56,6 @@ self.addEventListener('fetch', (e) => {
   e.respondWith((async () => {
     const m = await getCached();
     if (m) {
-      e.waitUntil(net().catch(() => {}));
       return clean(m);
     }
     const tmo = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), same ? 15000 : 6000));
