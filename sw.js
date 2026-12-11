@@ -1,6 +1,6 @@
 /* Service worker: барномаро баъд аз боргирии аввал бе интернет ҳам мекушояд.
    Version-ро ҳангоми нав кардани файлҳо тағйир диҳед, то кэши кӯҳна тоза шавад. */
-const VERSION = 'studio-rasm-v1316';
+const VERSION = 'studio-rasm-v1321';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 /* Safari ҷавоби «redirected»-ро аз service worker рад мекунад (Response served by service worker has redirections).
@@ -39,6 +39,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   /* Санҷиши версия (?_=) ҳамеша аз шабака, на аз кэш */
   if (/[?&]_=/.test(req.url)) return;
+  /* API (мубодила, push) ҳеҷ гоҳ аз кэш нест: ҳар пайванд ва паёми нав аз сервер меояд */
+  if (new URL(req.url).pathname.indexOf('/api/') === 0) return;
   const same = new URL(req.url).origin === location.origin;
   const store = async (res) => {
     if (res && (res.ok || res.type === 'opaque')) {
